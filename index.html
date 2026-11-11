@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel Partner Lead Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17252b;
+    --muted: #5b6b72;
+    --paper: #eef2f1;
+    --card: #ffffff;
+    --line: #cfd9d8;
+    --primary: #1c4a45;
+    --primary-hover: #143733;
+    --ok-bg: #e4f3ea;   --ok: #1b6b43;
+    --wait-bg: #fdf0d8; --wait: #8a5a0b;
+    --dup-bg: #fbe6df;  --dup: #a2371a;
+    --err-bg: #f5e3e6;  --err: #9b1c31;
+    --focus: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 28px 18px 48px; }
+  header { margin-bottom: 20px; }
+  .project { font-size: 14px; font-weight: 600; color: var(--primary); margin: 0 0 6px; }
+  h1 { font-size: 28px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .lede { margin: 0; color: var(--muted); font-size: 15px; max-width: 46ch; }
+
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px 20px 24px; }
+  fieldset { border: 0; margin: 0 0 22px; padding: 0; }
+  legend { font-size: 17px; font-weight: 700; padding: 0; margin-bottom: 2px; }
+  .hint { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+
+  .field { margin-bottom: 14px; }
+  label { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 5px; }
+  .opt { font-weight: 400; color: var(--muted); }
+  input {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+    padding: 11px 12px; background: #fff;
+    border: 1px solid #9fb0ae; border-radius: 6px;
+  }
+  input::placeholder { color: #8a9a9e; }
+  input:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  input[aria-invalid="true"] { border-color: var(--err); background: #fdf6f7; }
+  .err-text { color: var(--err); font-size: 13.5px; margin: 5px 0 0; min-height: 0; }
+  .err-text:empty { display: none; }
+
+  .rule { border: 0; border-top: 1px solid var(--line); margin: 0 0 22px; }
+
+  button.primary {
+    width: 100%; font: inherit; font-size: 16.5px; font-weight: 600;
+    color: #fff; background: var(--primary);
+    border: 0; border-radius: 6px; padding: 14px 16px; cursor: pointer;
+  }
+  button.primary:hover { background: var(--primary-hover); }
+  button.primary:disabled { opacity: .65; cursor: progress; }
+  button.link {
+    font: inherit; font-size: 15px; font-weight: 600; color: var(--primary);
+    background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline;
+  }
+
+  #result { margin-top: 18px; display: none; border-radius: 8px; padding: 14px 16px; border-left: 5px solid; }
+  #result.show { display: block; }
+  #result .title { font-weight: 700; font-size: 16.5px; margin: 0 0 3px; }
+  #result .msg { margin: 0; font-size: 15px; }
+  #result.ok   { background: var(--ok-bg);   border-color: var(--ok);   color: #123f27; }
+  #result.wait { background: var(--wait-bg); border-color: var(--wait); color: #4d3306; }
+  #result.dup  { background: var(--dup-bg);  border-color: var(--dup);  color: #5e200f; }
+  #result.err  { background: var(--err-bg);  border-color: var(--err);  color: #5a1020; }
+  #again { margin-top: 6px; display: none; }
+  #again.show { display: block; }
+
+  .foot { margin-top: 18px; font-size: 13px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #result.show { animation: pop .18s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="project" id="projectName">Bangalore villa project</p>
+    <h1>Register a customer lead</h1>
+    <p class="lede">Enter your login and the customer's details. We check the lead against our records straight away and tell you if it is already registered.</p>
+  </header>
+
+  <form id="leadForm" novalidate>
+    <fieldset>
+      <legend>Your login</legend>
+      <p class="hint">Use the phone number and PIN given to you by our team.</p>
+      <div class="field">
+        <label for="cp_phone">Your mobile number</label>
+        <input id="cp_phone" name="cp_phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="10-digit number">
+        <p class="err-text" id="cp_phone_e"></p>
+      </div>
+      <div class="field">
+        <label for="pin">PIN</label>
+        <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12">
+        <p class="err-text" id="pin_e"></p>
+      </div>
+    </fieldset>
+
+    <hr class="rule">
+
+    <fieldset>
+      <legend>Customer details</legend>
+      <p class="hint">Each customer can be registered by one channel partner only.</p>
+      <div class="field">
+        <label for="name">Customer name</label>
+        <input id="name" name="name" type="text" autocomplete="off" maxlength="80">
+        <p class="err-text" id="name_e"></p>
+      </div>
+      <div class="field">
+        <label for="phone">Customer mobile number</label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="10-digit number">
+        <p class="err-text" id="phone_e"></p>
+      </div>
+      <div class="field">
+        <label for="email">Customer email <span class="opt">(optional)</span></label>
+        <input id="email" name="email" type="email" autocomplete="off" maxlength="100">
+        <p class="err-text" id="email_e"></p>
+      </div>
+      <div class="field">
+        <label for="budget">Customer budget</label>
+        <input id="budget" name="budget" type="text" autocomplete="off" maxlength="40" placeholder="For example, 1.8 Cr">
+        <p class="err-text" id="budget_e"></p>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="primary" id="submitBtn">Check and register lead</button>
+
+    <div id="result" role="alert" aria-live="assertive" tabindex="-1">
+      <p class="title" id="resTitle"></p>
+      <p class="msg" id="resMsg"></p>
+    </div>
+    <div id="again"><button type="button" class="link" id="againBtn">Register another customer</button></div>
+  </form>
+
+  <p class="foot">Registered leads are protected for a limited period. Contact our sales team for any dispute.</p>
+</div>
+
+<script>
+// ===== Settings: change these two lines only =====
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHPjpRE6djBJcYO0AuIv7UEhWGwDT8dsa3sJXjABaDoQHk-OHWSvopnrZ_vFbtWYCi/exec";
+var PROJECT_NAME = "Bangalore villa project";
+// ================================================
+
+document.getElementById("projectName").textContent = PROJECT_NAME;
+
+var form = document.getElementById("leadForm");
+var btn = document.getElementById("submitBtn");
+var result = document.getElementById("result");
+var again = document.getElementById("again");
+
+var ids = ["cp_phone", "pin", "name", "phone", "email", "budget"];
+
+function $(id) { return document.getElementById(id); }
+function digits(v) { return String(v || "").replace(/\D/g, "").slice(-10); }
+
+function setError(id, text) {
+  $(id + "_e").textContent = text || "";
+  if (text) $(id).setAttribute("aria-invalid", "true");
+  else $(id).removeAttribute("aria-invalid");
+}
+
+function validate() {
+  var first = null;
+  function bad(id, text) { setError(id, text); if (!first) first = id; }
+  ids.forEach(function (i) { setError(i, ""); });
+
+  if (!/^[6-9]\d{9}$/.test(digits($("cp_phone").value))) bad("cp_phone", "Enter your 10-digit mobile number.");
+  if (!$("pin").value.trim()) bad("pin", "Enter your PIN.");
+  if ($("name").value.trim().length < 2) bad("name", "Enter the customer's name.");
+  if (!/^[6-9]\d{9}$/.test(digits($("phone").value))) bad("phone", "Enter a valid 10-digit customer mobile number.");
+  var em = $("email").value.trim();
+  if (em && !/^\S+@\S+\.\S+$/.test(em)) bad("email", "This email address does not look correct.");
+  if (!$("budget").value.trim()) bad("budget", "Enter the customer's budget.");
+
+  if (first) $(first).focus();
+  return !first;
+}
+
+function showResult(kind, title, msg) {
+  result.className = "show " + kind;
+  $("resTitle").textContent = title;
+  $("resMsg").textContent = msg;
+  result.focus({ preventScroll: true });
+  result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+var STATUS_VIEW = {
+  registered: ["ok",   "Lead registered"],
+  pending:    ["wait", "Lead received, under review"],
+  duplicate:  ["dup",  "Customer already registered"],
+  auth:       ["err",  "Login failed"],
+  invalid:    ["err",  "Check the details"],
+  error:      ["err",  "Could not register"]
+};
+
+form.addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  result.className = "";
+  again.className = "";
+  if (!validate()) return;
+
+  btn.disabled = true;
+  btn.textContent = "Checking...";
+
+  var payload = {
+    cp_phone: digits($("cp_phone").value),
+    pin: $("pin").value.trim(),
+    name: $("name").value.trim(),
+    phone: digits($("phone").value),
+    email: $("email").value.trim(),
+    budget: $("budget").value.trim()
+  };
+
+  var controller = new AbortController();
+  var timer = setTimeout(function () { controller.abort(); }, 30000);
+
+  // text/plain avoids a browser pre-check that Google Apps Script does not answer
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload),
+    signal: controller.signal
+  })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var view = STATUS_VIEW[data.status] || STATUS_VIEW.error;
+      showResult(view[0], view[1], data.message || "Please try again.");
+      if (data.status === "registered" || data.status === "pending" || data.status === "duplicate") {
+        again.className = "show";
+      }
+      try { localStorage.setItem("cp_phone", payload.cp_phone); } catch (e) {}
+    })
+    .catch(function () {
+      showResult("err", "Could not reach the server", "Check your internet connection and try again. If it keeps failing, contact our sales team.");
+    })
+    .finally(function () {
+      clearTimeout(timer);
+      btn.disabled = false;
+      btn.textContent = "Check and register lead";
+    });
+});
+
+$("againBtn").addEventListener("click", function () {
+  ["name", "phone", "email", "budget"].forEach(function (i) { $(i).value = ""; setError(i, ""); });
+  result.className = "";
+  again.className = "";
+  $("name").focus();
+});
+
+try {
+  var saved = localStorage.getItem("cp_phone");
+  if (saved) $("cp_phone").value = saved;
+} catch (e) {}
+</script>
+</body>
+</html>
